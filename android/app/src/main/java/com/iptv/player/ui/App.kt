@@ -58,7 +58,7 @@ sealed interface Screen {
     data object Terms : Screen
 }
 
-/** Oynatıcıya verilen kuyruk: [items] listesinden [startIndex]. sıradaki ile başlar. */
+/** Queue handed to the player: starts at the [startIndex]-th item of [items]. */
 class PlayRequest(val items: List<Stream>, val startIndex: Int)
 
 @Composable
@@ -159,7 +159,7 @@ private fun ReadyApp(vm: MainViewModel, library: Library) {
         Screen.Terms -> "terms"
     }
 
-    // Kaydedilebilir durum sayesinde Ana ekrana dönünce sekme, arama ve kaydırma konumu korunur
+    // Saveable state keeps the tab, search and scroll position when returning to the home screen
     holder.SaveableStateProvider(key) {
         when (screen) {
             Screen.Home -> HomeScreen(

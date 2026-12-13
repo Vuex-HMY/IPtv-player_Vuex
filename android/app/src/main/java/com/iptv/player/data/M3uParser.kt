@@ -4,18 +4,18 @@ import java.io.BufferedReader
 import java.security.MessageDigest
 
 /**
- * M3U / M3U8 oynatma listesini satır satır okur ve girişleri
- * canlı TV, film ve dizi olarak ayırır.
+ * Reads an M3U / M3U8 playlist line by line and splits the entries
+ * into live TV, movies and series.
  */
 object M3uParser {
 
     private val attrRegex = Regex("([\\w-]+)=\"([^\"]*)\"")
 
-    // "Dizi Adı S01 E02", "Dizi.Adi.S01E02.720p" gibi kalıplar
+    // Patterns like "Show Name S01 E02" and "Show.Name.S01E02.720p"
     private val episodeRegex =
         Regex("^(.*?)[\\s._\\-]*(?<![A-Za-z])[Ss](\\d{1,2})[\\s._\\-]*[EeXx](\\d{1,3})(?!\\d).*$")
 
-    // "Dizi Adı 1. Sezon 2. Bölüm" kalıbı
+    // The "Show Name 1. Sezon 2. Bölüm" (Turkish season/episode) pattern
     private val episodeTrRegex =
         Regex(
             "^(.*?)[\\s._\\-]*(\\d{1,2})\\.?\\s*Sezon[\\s._\\-]*(\\d{1,3})\\.?\\s*B[öo]l[üu]m.*$",
@@ -64,7 +64,7 @@ object M3uParser {
         }
         if (ext == "ts" || ext == "m3u8" || ext == "m3u") return Kind.LIVE
 
-        // Uzantısız adresler: grup adına bakarak tahmin et
+        // URLs without an extension: guess from the group name
         if (matchEpisodeInfo(name) != null && seriesGroupRegex.containsMatchIn(g)) return Kind.SERIES
         if (movieGroupRegex.containsMatchIn(g) && !liveGroupHint.containsMatchIn(g)) return Kind.MOVIE
         return Kind.LIVE
@@ -112,11 +112,11 @@ object M3uParser {
                 continue
             }
 
-            // Adres satırı
+            // URL line
             val title = name
             if (title == null || !line.contains("://")) continue
 
-            // Kategorisiz girişlerin grubu boş kalır; arayüz bunu "Diğer" olarak gösterir
+            // Entries without a category keep an empty group; the UI shows it as "Other"
             val g = group.ifBlank { extGroup }
             val id = stableId(md, "$title|$g")
             when (classify(title, g, line)) {
@@ -151,7 +151,7 @@ object M3uParser {
 
         val shows = showBuilders.values.map { b ->
             Show(
-                id = "s_" + stableId(md, b.name.lowercase()), // bölümlerdeki showId ile aynı
+                id = "s_" + stableId(md, b.name.lowercase()), // same as the showId of the episodes
                 name = b.name,
                 logo = b.logo,
                 group = b.group,
@@ -161,7 +161,7 @@ object M3uParser {
         return Library(live, movies, shows)
     }
 
-    /** Tırnak dışındaki ilk virgülü bulur (kanal adı virgül içerebilir). */
+    /** Finds the first comma outside quotes (the channel name may contain commas). */
     private fun firstUnquotedComma(line: String): Int {
         var inQuotes = false
         for (i in line.indices) {

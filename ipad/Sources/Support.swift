@@ -1,19 +1,19 @@
 import Foundation
 
 enum Config {
-    /// Liste indirirken ve yayın açarken gönderilen User-Agent.
-    /// Sağlayıcın belirli bir istemci kimliği istiyorsa burayı değiştir (ör. "VLC/3.0.20 LibVLC/3.0.20").
+    /// User-Agent sent when downloading the list and opening streams.
+    /// If your provider requires a specific client identifier, change it here (e.g. "VLC/3.0.20 LibVLC/3.0.20").
     static let userAgent = "IPTVPlayer/1.0 (iOS)"
 }
 
-/// Bilinen bir hata: `key` metin tablosundaki anahtardır, çeviriyi arayüz yapar.
+/// A known error: `key` is the string-table key; the UI does the translation.
 struct AppError: Error {
     let key: String
     var args: [String] = []
 }
 
 extension Strings {
-    /// Yer tutucuları ({0}, {1}, ...) dizi ile doldurur.
+    /// Fills the placeholders ({0}, {1}, ...) from an array.
     static func formatArray(_ lang: String, _ key: String, _ args: [Any]) -> String {
         var s = get(lang, key)
         for (i, a) in args.enumerated() {
@@ -23,7 +23,7 @@ extension Strings {
     }
 }
 
-/// Arayüz dili seçenekleri: her dil kendi adıyla gösterilir.
+/// UI language options: each language is shown by its own name.
 struct LangOption: Identifiable {
     let code: String
     let name: String
@@ -42,12 +42,12 @@ let appLanguages: [LangOption] = [
     LangOption(code: "pt", name: "Português"),
 ]
 
-/// Ses ve altyazı tercihlerinde sunulan dil kodları.
+/// Language codes offered for audio and subtitle preferences.
 let preferenceLanguages: [String] = [
     "tr", "en", "de", "fr", "es", "it", "ar", "ru", "nl", "pl", "pt", "ku", "az",
 ]
 
-/// Dil kodunun arayüz dilindeki adı (ör. "tr" -> "Türkçe" / "Turkish" / "Türkisch").
+/// Name of a language code in the UI language (e.g. "tr" -> "Türkçe" / "Turkish" / "Türkisch").
 func languageName(_ code: String, uiLang: String) -> String {
     let name = Locale(identifier: uiLang).localizedString(forLanguageCode: code) ?? code
     return name.prefix(1).uppercased() + name.dropFirst()
@@ -61,7 +61,7 @@ func formatTime(_ ms: Int) -> String {
     return h > 0 ? String(format: "%d:%02d:%02d", h, m, s) : String(format: "%d:%02d", m, s)
 }
 
-/// Altyazı dosyasını UTF-8 metne çevirir (Türkçe .srt dosyaları çoğu zaman Windows-1254'tür).
+/// Converts a subtitle file to UTF-8 text (Turkish .srt files are often Windows-1254).
 enum SubtitleDecoder {
     static func decode(_ data: Data) -> String {
         if data.count >= 2 {

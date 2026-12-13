@@ -1,18 +1,18 @@
 import Foundation
 import CryptoKit
 
-/// M3U / M3U8 oynatma listesini satır satır okur ve girişleri
-/// canlı TV, film ve dizi olarak ayırır. (Android sürümündeki M3uParser ile aynı kurallar.)
+/// Reads an M3U / M3U8 playlist line by line and splits the entries
+/// into live TV, movies and series. (Same rules as M3uParser in the Android version.)
 enum M3UParser {
 
     private static let attrRegex = try! NSRegularExpression(pattern: #"([\w-]+)="([^"]*)""#)
 
-    // "Dizi Adı S01 E02", "Dizi.Adi.S01E02.720p" gibi kalıplar
+    // Patterns like "Show Name S01 E02" and "Show.Name.S01E02.720p"
     private static let episodeRegex = try! NSRegularExpression(
         pattern: #"^(.*?)[\s._\-]*(?<![A-Za-z])[Ss](\d{1,2})[\s._\-]*[EeXx](\d{1,3})(?!\d).*$"#
     )
 
-    // "Dizi Adı 1. Sezon 2. Bölüm" kalıbı
+    // The "Show Name 1. Sezon 2. Bölüm" (Turkish season/episode) pattern
     private static let episodeTrRegex = try! NSRegularExpression(
         pattern: #"^(.*?)[\s._\-]*(\d{1,2})\.?\s*Sezon[\s._\-]*(\d{1,3})\.?\s*B[öo]l[üu]m.*$"#,
         options: [.caseInsensitive]
@@ -45,7 +45,7 @@ enum M3UParser {
         }
     }
 
-    // MARK: - Kalıp eşleştirme
+    // MARK: - Pattern matching
 
     private static func captures(_ re: NSRegularExpression, in s: String) -> [String]? {
         let ns = s as NSString
@@ -94,13 +94,13 @@ enum M3UParser {
         }
         if ext == "ts" || ext == "m3u8" || ext == "m3u" { return .live }
 
-        // Uzantısız adresler: grup adına bakarak tahmin et
+        // URLs without an extension: guess from the group name
         if matchEpisode(name) != nil && matches(seriesGroupRegex, g) { return .series }
         if matches(movieGroupRegex, g) && !matches(liveGroupHint, g) { return .movie }
         return .live
     }
 
-    // MARK: - Ayrıştırma
+    // MARK: - Parsing
 
     static func parse(fileURL: URL) async throws -> Library {
         var live: [Stream] = []
@@ -156,10 +156,10 @@ enum M3UParser {
                 continue
             }
 
-            // Adres satırı
+            // URL line
             guard let title = name, line.contains("://") else { continue }
 
-            // Kategorisiz girişlerin grubu boş kalır; arayüz bunu "Diğer" olarak gösterir
+            // Entries without a category keep an empty group; the UI shows it as "Other"
             let g = group.isEmpty ? extGroup : group
             let id = stableId("\(title)|\(g)")
 
@@ -213,7 +213,7 @@ enum M3UParser {
         return Library(live: live, movies: movies, shows: shows)
     }
 
-    /// Tırnak dışındaki ilk virgülü bulur (kanal adı virgül içerebilir).
+    /// Finds the first comma outside quotes (the channel name may contain commas).
     private static func firstUnquotedComma(_ line: String) -> String.Index? {
         var inQuotes = false
         var i = line.startIndex

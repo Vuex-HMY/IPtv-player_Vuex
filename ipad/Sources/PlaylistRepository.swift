@@ -18,7 +18,7 @@ final class PlaylistRepository {
         try? FileManager.default.removeItem(at: cacheURL(id))
     }
 
-    /// `forceDownload` false ise ve önbellek varsa internet kullanılmaz.
+    /// If `forceDownload` is false and a cache exists, the network is not used.
     func load(id: String, urlString: String, forceDownload: Bool) async throws -> Library {
         let cache = cacheURL(id)
         if forceDownload || !hasCache(id) {

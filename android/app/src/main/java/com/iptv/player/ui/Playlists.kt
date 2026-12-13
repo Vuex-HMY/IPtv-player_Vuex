@@ -25,7 +25,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.iptv.player.data.Playlist
 
-/** Playlist ekleme / düzenleme penceresi (isim + M3U linki). */
+/** Add / edit playlist dialog (name + M3U link). */
 @Composable
 fun PlaylistDialog(
     initial: Playlist?,
@@ -84,7 +84,7 @@ fun PlaylistDialog(
 fun isHttpUrl(u: String): Boolean =
     u.startsWith("http://", ignoreCase = true) || u.startsWith("https://", ignoreCase = true)
 
-/** Hızlı playlist değiştirme penceresi. */
+/** Quick playlist switcher dialog. */
 @Composable
 fun PlaylistSwitcherDialog(
     playlists: List<Playlist>,

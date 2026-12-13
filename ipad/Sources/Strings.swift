@@ -1,4 +1,4 @@
-// OTOMATİK ÜRETİLDİ (gen_swift.py) — elle değiştirme.
+// GENERATED FILE - do not edit by hand.
 import Foundation
 
 enum Strings {

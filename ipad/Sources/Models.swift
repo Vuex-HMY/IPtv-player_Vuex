@@ -4,7 +4,7 @@ enum Kind: String, Codable, Sendable {
     case live, movie, series
 }
 
-/// Listedeki tek bir oynatılabilir giriş (kanal, film veya dizi bölümü).
+/// A single playable entry in the list (channel, movie or series episode).
 struct Stream: Identifiable, Hashable, Codable, Sendable {
     let id: String
     let name: String
@@ -12,7 +12,7 @@ struct Stream: Identifiable, Hashable, Codable, Sendable {
     let logo: String?
     let group: String
     let kind: Kind
-    // Yalnızca dizi bölümleri için dolu
+    // Only set for series episodes
     var showId: String? = nil
     var showName: String? = nil
     var season: Int = 0
@@ -41,7 +41,7 @@ struct GroupInfo: Hashable, Sendable {
     let count: Int
 }
 
-/// İzleme geçmişindeki bir kayıt (film veya dizi bölümü) ve kalınan yer.
+/// A watch-history entry (movie or episode) and where playback left off.
 struct HistoryEntry: Identifiable, Codable, Sendable {
     var stream: Stream
     var positionMs: Int
@@ -96,14 +96,14 @@ struct Library: Sendable {
     }
 }
 
-/// Oynatıcıya verilen kuyruk: `items` listesinden `startIndex`. sıradaki ile başlar.
+/// Queue handed to the player: starts at the `startIndex`-th item of `items`.
 struct PlayRequest: Identifiable {
     let id = UUID()
     let items: [Stream]
     let startIndex: Int
 }
 
-/// Kullanıcının eklediği, isimli bir M3U listesi.
+/// A named M3U playlist added by the user.
 struct Playlist: Identifiable, Codable, Hashable, Sendable {
     let id: String
     var name: String

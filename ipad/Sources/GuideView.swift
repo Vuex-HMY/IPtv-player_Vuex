@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// 5 sayfalık kısa kullanım kılavuzu.
+/// A short 5-page user guide.
 struct GuideView: View {
     @EnvironmentObject var model: AppModel
     let onFinish: () -> Void

@@ -24,7 +24,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            // Kendi kullanımın için debug anahtarıyla imzalanır; böylece release APK doğrudan yüklenebilir.
+            // Signed with the debug key for personal use, so the release APK can be installed directly.
             signingConfig = signingConfigs.getByName("debug")
         }
     }
@@ -42,7 +42,7 @@ android {
     }
 
     lint {
-        // Media3'ün @UnstableApi uyarıları derlemeyi durdurmasın.
+        // Don't let Media3's @UnstableApi warnings stop the build.
         checkReleaseBuilds = false
         abortOnError = false
     }

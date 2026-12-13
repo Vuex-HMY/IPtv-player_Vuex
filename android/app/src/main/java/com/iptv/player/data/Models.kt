@@ -2,7 +2,7 @@ package com.iptv.player.data
 
 enum class Kind { LIVE, MOVIE, SERIES }
 
-/** Listedeki tek bir oynatılabilir giriş (kanal, film veya dizi bölümü). */
+/** A single playable entry in the list (channel, movie or series episode). */
 data class Stream(
     val id: String,
     val name: String,
@@ -10,14 +10,14 @@ data class Stream(
     val logo: String?,
     val group: String,
     val kind: Kind,
-    // Yalnızca dizi bölümleri için dolu
+    // Only set for series episodes
     val showId: String? = null,
     val showName: String? = null,
     val season: Int = 0,
     val number: Int = 0,
 )
 
-/** İzleme geçmişindeki bir kayıt (film veya dizi bölümü) ve kalınan yer. */
+/** A watch-history entry (movie or episode) and where playback left off. */
 data class HistoryEntry(
     val stream: Stream,
     val positionMs: Long,
@@ -31,10 +31,10 @@ data class HistoryEntry(
         else 0f
 }
 
-/** Kullanıcının eklediği isimli bir M3U playlist'i. */
+/** A named M3U playlist added by the user. */
 data class Playlist(val id: String, val name: String, val url: String)
 
-/** Bilinen bir hata: [key] metin tablosundaki anahtardır, çeviriyi arayüz yapar. */
+/** A known error: [key] is the string-table key; the UI does the translation. */
 class AppException(val key: String, vararg val args: Any) : java.io.IOException(key)
 
 data class Episode(

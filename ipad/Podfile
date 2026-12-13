@@ -2,7 +2,7 @@ platform :ios, '17.0'
 use_frameworks!
 
 target 'IPTVPlayer' do
-  # VLC oynatıcı motoru: .mkv, ham .ts, çoklu ses ve gömülü altyazı için
+  # VLC playback engine: for .mkv, raw .ts, multiple audio tracks and embedded subtitles
   pod 'MobileVLCKit'
 end
 

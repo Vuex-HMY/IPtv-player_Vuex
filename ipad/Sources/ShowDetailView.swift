@@ -41,7 +41,7 @@ struct ShowDetailView: View {
             ForEach(episodes) { ep in
                 Button {
                     let index = show.episodes.firstIndex(where: { $0.id == ep.id }) ?? 0
-                    // Tüm bölümler kuyruğa girer; "sonraki" düğmesi bir sonraki bölüme geçer
+                    // All episodes are queued; the "next" button moves to the next episode
                     play(allStreams, index)
                 } label: {
                     HStack(spacing: 12) {

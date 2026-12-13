@@ -124,7 +124,7 @@ fun ShowScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable {
-                            // Tüm bölümler kuyruğa girer; "sonraki" düğmesi bir sonraki bölüme geçer
+                            // All episodes are queued; the "next" button moves to the next episode
                             val index = show.episodes.indexOfFirst { it === ep }
                             onPlay(allStreams, index.coerceAtLeast(0))
                         }

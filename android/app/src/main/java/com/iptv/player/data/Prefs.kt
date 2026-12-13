@@ -9,11 +9,11 @@ import java.util.UUID
 class Prefs(context: Context) {
     private val sp = context.getSharedPreferences("iptv_prefs", Context.MODE_PRIVATE)
 
-    // ---- Playlistler ----------------------------------------------------------------------
+    // ---- Playlists ----------------------------------------------------------------------
 
     /**
-     * Kayıtlı playlistler. Eski sürümlerde tek bir link saklanıyordu ("playlist_url");
-     * böyle bir kayıt varsa ilk açılışta "Playlist 1" adıyla playlist'e dönüştürülür.
+     * Saved playlists. Older versions stored a single link ("playlist_url");
+     * if such an entry exists it is converted to a playlist named "Playlist 1" on first launch.
      */
     fun playlists(): List<Playlist> {
         val raw = sp.getString("playlists_json", null)
@@ -53,25 +53,25 @@ class Prefs(context: Context) {
             sp.edit().putString("active_playlist", value).apply()
         }
 
-    // ---- Görünüm ve dil -------------------------------------------------------------------
+    // ---- Appearance and language -------------------------------------------------------------------
 
-    /** "system" (cihaz ayarına göre), "light" veya "dark" */
+    /** "system" (follow the device), "light" or "dark" */
     var themeMode: String
         get() = sp.getString("theme_mode", "system") ?: "system"
         set(value) {
             sp.edit().putString("theme_mode", value).apply()
         }
 
-    /** Arayüz dili. Seçilmediyse cihaz dili (desteklenmiyorsa İngilizce). */
+    /** Interface language. Defaults to the device language (English if unsupported). */
     var appLang: String
         get() = sp.getString("app_lang", null) ?: systemLang()
         set(value) {
             sp.edit().putString("app_lang", value).apply()
         }
 
-    // ---- İlk açılış ----------------------------------------------------------------------
+    // ---- First launch ----------------------------------------------------------------------
 
-    /** Kabul edilen kullanım şartları sürümü. Şartlar değişirse [TERMS_VERSION] artırılır ve yeniden sorulur. */
+    /** Accepted terms-of-use version. If the terms change, [TERMS_VERSION] is increased and the user is asked again. */
     var termsAcceptedVersion: Int
         get() = sp.getInt("terms_version", 0)
         set(value) {
@@ -79,8 +79,8 @@ class Prefs(context: Context) {
         }
 
     var allowInvalidSsl: Boolean
-        get() = prefs.getBoolean("allow_invalid_ssl", false)
-        set(v) = prefs.edit().putBoolean("allow_invalid_ssl", v).apply()
+        get() = sp.getBoolean("allow_invalid_ssl", false)
+        set(v) = sp.edit().putBoolean("allow_invalid_ssl", v).apply()
 
     var guideSeen: Boolean
         get() = sp.getBoolean("guide_seen", false)
@@ -88,16 +88,16 @@ class Prefs(context: Context) {
             sp.edit().putBoolean("guide_seen", value).apply()
         }
 
-    // ---- Oynatma tercihleri --------------------------------------------------------------
+    // ---- Playback preferences --------------------------------------------------------------
 
-    /** "" = otomatik, aksi halde dil kodu (tr, en, ...) */
+    /** "" = automatic, otherwise a language code (tr, en, ...) */
     var audioLang: String
         get() = sp.getString("audio_lang", "") ?: ""
         set(value) {
             sp.edit().putString("audio_lang", value).apply()
         }
 
-    /** "off" = kapalı, aksi halde dil kodu */
+    /** "off" = disabled, otherwise a language code */
     var subtitleLang: String
         get() = sp.getString("subtitle_lang", "off") ?: "off"
         set(value) {
@@ -110,7 +110,7 @@ class Prefs(context: Context) {
         sp.edit().putStringSet("favorites", HashSet(set)).apply()
     }
 
-    // ---- İzleme geçmişi -------------------------------------------------------------------
+    // ---- Watch history -------------------------------------------------------------------
 
     fun history(): List<HistoryEntry> {
         val raw = sp.getString("history_json", null) ?: return emptyList()
@@ -174,7 +174,7 @@ class Prefs(context: Context) {
     }
 
     companion object {
-        /** Arayüz için desteklenen diller (metin tablosundaki Strings.kt ile aynı). */
+        /** Languages supported by the UI (same as in Strings.kt). */
         val SUPPORTED_LANGS = listOf("tr", "en", "de", "es", "fr", "it", "nl", "pl", "pt")
 
         const val TERMS_VERSION = 1

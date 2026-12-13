@@ -42,7 +42,7 @@ private val guideIcons: List<ImageVector> = listOf(
     Icons.Filled.LiveTv, Icons.Filled.Link, Icons.Filled.Search, Icons.Filled.Subtitles, Icons.Filled.Tune,
 )
 
-/** 5 sayfalık kısa kullanım kılavuzu. */
+/** A short 5-page user guide. */
 @Composable
 fun GuideScreen(onFinish: () -> Unit) {
     val pages = guideIcons.size

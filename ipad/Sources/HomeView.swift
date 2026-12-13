@@ -1,6 +1,6 @@
 import SwiftUI
 
-// MARK: - Ana ekran (sekmeler)
+// MARK: - Home screen (tabs)
 
 struct HomeView: View {
     @EnvironmentObject var model: AppModel
@@ -49,14 +49,14 @@ private func groupLabel(_ name: String, _ model: AppModel) -> String {
     name.isEmpty ? model.t("other") : name
 }
 
-/// Kanal listesinde zaplama için seçilen kanalın etrafındaki ±100 kanalı kuyruğa koyar.
+/// Queues the ±100 channels around the selected one so channel zapping works.
 private func playWindow(_ items: [Stream], _ index: Int, _ play: ([Stream], Int) -> Void) {
     let from = max(index - 100, 0)
     let to = min(index + 101, items.count)
     play(Array(items[from..<to]), index - from)
 }
 
-// MARK: - Canlı TV / Filmler / Diziler / Favoriler
+// MARK: - Live TV / Movies / Series / Favorites
 
 struct CatalogTab: View {
     @EnvironmentObject var model: AppModel
@@ -222,7 +222,7 @@ struct CatalogTab: View {
     }
 }
 
-// MARK: - İzleme geçmişi
+// MARK: - Watch history
 
 struct HistoryTab: View {
     @EnvironmentObject var model: AppModel
@@ -290,7 +290,7 @@ struct HistoryTab: View {
         }
     }
 
-    /// Dizi bölümüyse dizinin tüm bölümleri kuyruğa girer ve kayıtlı bölümden başlanır.
+    /// For an episode, all episodes of the show are queued and playback starts at the saved one.
     private func playEntry(_ entry: HistoryEntry) {
         let s = entry.stream
         if let showId = s.showId, let show = library.showsById[showId] {
@@ -332,7 +332,7 @@ struct HistoryRow: View {
     }
 }
 
-// MARK: - Ortak parçalar
+// MARK: - Shared components
 
 struct EmptyHint: View {
     let text: String
@@ -509,7 +509,7 @@ struct GroupPickerSheet: View {
 }
 
 
-/// Üst çubuk sağ tarafı: (birden fazla playlist varsa) liste değiştirici + ayarlar.
+/// Right side of the top bar: playlist switcher (if more than one playlist) + settings.
 struct TopBarActions: View {
     @EnvironmentObject var model: AppModel
     let openSettings: () -> Void

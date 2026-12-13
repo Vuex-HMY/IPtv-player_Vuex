@@ -10,8 +10,8 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.X509TrustManager
 
 /**
- * İsteğe bağlı (varsayılan KAPALI): süresi dolmuş / kendi imzalı sertifikalı https sağlayıcıları için
- * sertifika doğrulamasını gevşetir. Güvenliği zayıflatır; yalnızca kullanıcı Ayarlar'dan açarsa devreye girer.
+ * Optional (OFF by default): relaxes certificate validation for https providers with
+ * expired or self-signed certificates. This weakens security and only takes effect if the user enables it in Settings.
  */
 object TlsTrust {
     private val originalFactory: SSLSocketFactory = HttpsURLConnection.getDefaultSSLSocketFactory()

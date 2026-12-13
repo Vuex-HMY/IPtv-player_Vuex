@@ -25,7 +25,7 @@ final class AppModel: ObservableObject {
         static let history = "history_json"
     }
 
-    /// Kullanım koşulları metni değişirse artırın; kullanıcı yeniden onaylar.
+    /// Increase this when the terms text changes; the user must accept again.
     static let termsVersion = 1
     private static let maxHistory = 200
 
@@ -43,11 +43,11 @@ final class AppModel: ObservableObject {
     @Published var themeMode: String {
         didSet { UserDefaults.standard.set(themeMode, forKey: Keys.theme) }
     }
-    /// "" = otomatik, aksi halde dil kodu
+    /// "" = automatic, otherwise a language code
     @Published var audioLang: String {
         didSet { UserDefaults.standard.set(audioLang, forKey: Keys.audio) }
     }
-    /// "off" = kapalı, aksi halde dil kodu
+    /// "off" = disabled, otherwise a language code
     @Published var subtitleLang: String {
         didSet { UserDefaults.standard.set(subtitleLang, forKey: Keys.subtitle) }
     }
@@ -73,7 +73,7 @@ final class AppModel: ObservableObject {
            let decoded = try? JSONDecoder().decode([Playlist].self, from: data) {
             list = decoded
         }
-        // Eski sürümden: tek link -> "Playlist 1"
+        // From an older version: single link -> "Playlist 1"
         if list.isEmpty, let legacy = d.string(forKey: Keys.legacyUrl), !legacy.isEmpty {
             let p = Playlist(id: AppModel.newId(), name: "Playlist 1", url: legacy)
             list = [p]
@@ -95,7 +95,7 @@ final class AppModel: ObservableObject {
         if activePlaylist != nil { load(force: false) }
     }
 
-    /// Metin tablosundan o anki arayüz diline göre metin getirir.
+    /// Looks up a string for the current UI language.
     func t(_ key: String, _ args: Any...) -> String {
         Strings.formatArray(appLang, key, args)
     }
@@ -116,7 +116,7 @@ final class AppModel: ObservableObject {
         String(UUID().uuidString.replacingOccurrences(of: "-", with: "").lowercased().prefix(12))
     }
 
-    // MARK: - Liste
+    // MARK: - List
 
     func load(force: Bool, keepOnFailure: Bool = true) {
         loadTask?.cancel()
@@ -144,7 +144,7 @@ final class AppModel: ObservableObject {
         }
     }
 
-    // MARK: - Playlistler
+    // MARK: - Playlists
 
     private func savePlaylists() {
         if let data = try? JSONEncoder().encode(playlists) {
@@ -227,7 +227,7 @@ final class AppModel: ObservableObject {
         return text.isEmpty ? t("err_unknown") : text
     }
 
-    // MARK: - Favoriler
+    // MARK: - Favorites
 
     func toggleFavorite(_ id: String) {
         if favorites.contains(id) {
@@ -238,7 +238,7 @@ final class AppModel: ObservableObject {
         UserDefaults.standard.set(Array(favorites), forKey: Keys.favorites)
     }
 
-    // MARK: - İzleme geçmişi
+    // MARK: - Watch history
 
     func resumePosition(_ id: String) -> Int {
         guard let e = history.first(where: { $0.stream.id == id }) else { return 0 }

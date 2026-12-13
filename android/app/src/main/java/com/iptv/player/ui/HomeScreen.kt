@@ -408,7 +408,7 @@ private fun Catalog(
     }
 }
 
-// ---- İzleme geçmişi -----------------------------------------------------------------------
+// ---- Watch history -----------------------------------------------------------------------
 
 @Composable
 private fun HistoryList(
@@ -444,7 +444,7 @@ private fun HistoryList(
     }
 }
 
-/** Dizi bölümüyse dizinin tüm bölümleri kuyruğa girer ve kayıtlı bölümden başlanır. */
+/** For an episode, all episodes of the show are queued and playback starts at the saved one. */
 private fun playEntry(library: Library, entry: HistoryEntry, onPlay: (List<Stream>, Int) -> Unit) {
     val s = entry.stream
     val show = s.showId?.let { library.showsById[it] }
@@ -526,9 +526,9 @@ private fun formatTime(ms: Long): String {
     return if (h > 0) "%d:%02d:%02d".format(h, m, s) else "%d:%02d".format(m, s)
 }
 
-// ---- Ortak parçalar -----------------------------------------------------------------------
+// ---- Shared components -----------------------------------------------------------------------
 
-/** Kanal listesinde zaplama için seçilen kanalın etrafındaki ±100 kanalı kuyruğa koyar. */
+/** Queues the ±100 channels around the selected one so channel zapping works. */
 private fun playWindow(items: List<Stream>, index: Int, onPlay: (List<Stream>, Int) -> Unit) {
     val from = (index - 100).coerceAtLeast(0)
     val to = (index + 101).coerceAtMost(items.size)

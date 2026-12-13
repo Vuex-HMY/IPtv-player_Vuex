@@ -58,7 +58,7 @@ func isHttpUrl(_ s: String) -> Bool {
     return lower.hasPrefix("http://") || lower.hasPrefix("https://")
 }
 
-/// İlk playlist'i ekleme ekranı.
+/// Screen for adding the first playlist.
 struct SetupView: View {
     @EnvironmentObject var model: AppModel
     @State private var name = ""
@@ -163,7 +163,7 @@ struct ErrorView: View {
     }
 }
 
-/// Playlist ekleme / düzenleme sayfası (isim + M3U linki).
+/// Add / edit playlist sheet (name + M3U link).
 struct PlaylistEditor: View {
     @EnvironmentObject var model: AppModel
     @Environment(\.dismiss) private var dismiss

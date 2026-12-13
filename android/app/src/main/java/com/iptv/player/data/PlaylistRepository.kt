@@ -10,7 +10,7 @@ import java.net.URL
 
 class PlaylistRepository(private val context: Context) {
 
-    /** Her playlist'in kendi önbellek dosyası vardır. */
+    /** Each playlist has its own cache file. */
     private fun cacheFile(playlistId: String): File = File(context.filesDir, "playlist_$playlistId.m3u")
 
     private fun hasCache(playlistId: String): Boolean {
@@ -22,7 +22,7 @@ class PlaylistRepository(private val context: Context) {
         cacheFile(playlistId).delete()
     }
 
-    /** [forceDownload] false ise ve önbellek varsa internet kullanılmaz. */
+    /** If [forceDownload] is false and a cache exists, the network is not used. */
     suspend fun load(playlistId: String, url: String, forceDownload: Boolean): Library =
         withContext(Dispatchers.IO) {
             val file = cacheFile(playlistId)

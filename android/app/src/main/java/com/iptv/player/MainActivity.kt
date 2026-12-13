@@ -25,7 +25,7 @@ import com.iptv.player.ui.IptvApp
 import com.iptv.player.ui.IptvTheme
 import com.iptv.player.ui.resolveDark
 
-/** Oynatıcı ekranı ile Activity arasındaki Pencere-içinde-Pencere (PiP) durumu. */
+/** Picture-in-picture (PiP) state shared between the player screen and the Activity. */
 object PipState {
     @Volatile
     var canEnter: Boolean = false
@@ -52,7 +52,7 @@ class MainActivity : ComponentActivity() {
             val mode by viewModel.themeMode.collectAsStateWithLifecycle()
             val dark = resolveDark(mode)
 
-            // Durum ve gezinme çubuğu simgeleri temaya göre açık/koyu olur
+            // Status and navigation bar icons follow the theme (light/dark)
             DisposableEffect(dark) {
                 enableEdgeToEdge(
                     statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark },
@@ -72,7 +72,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    // Android 12 öncesinde Ana ekrana çıkarken PiP'e geç
+    // Before Android 12, enter PiP when leaving to the home screen
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S && PipState.canEnter) {
@@ -95,11 +95,11 @@ class MainActivity : ComponentActivity() {
                 PictureInPictureParams.Builder().setAspectRatio(PipState.aspect).build()
             )
         } catch (e: Exception) {
-            // PiP şu an kullanılamıyor; sessizce geç
+            // PiP is currently unavailable; ignore silently
         }
     }
 
-    /** Oynatma durumuna göre PiP parametrelerini (ve Android 12+ otomatik geçişi) günceller. */
+    /** Updates the PiP parameters (and Android 12+ auto-enter) based on the playback state. */
     fun updatePipParams() {
         try {
             val builder = PictureInPictureParams.Builder().setAspectRatio(PipState.aspect)
@@ -108,7 +108,7 @@ class MainActivity : ComponentActivity() {
             }
             setPictureInPictureParams(builder.build())
         } catch (e: Exception) {
-            // yoksay
+            // ignore
         }
     }
 }

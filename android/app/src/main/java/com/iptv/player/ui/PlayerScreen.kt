@@ -139,10 +139,10 @@ fun PlayerScreen(request: PlayRequest, vm: MainViewModel, onBack: () -> Unit) {
     var showTracks by remember { mutableStateOf(false) }
     var pendingExternal by remember { mutableStateOf<String?>(null) }
 
-    // Bölümler arası geçişte bir önceki öğenin süresi lazım olduğu için süreleri hatırla
+    // Remember durations, since the previous item's duration is needed when moving between episodes
     val knownDurations = remember { HashMap<String, Long>() }
 
-    /** Kaldığın yeri izleme geçmişine yazar (canlı yayınlar yazılmaz). */
+    /** Writes the resume position to the watch history (live streams are not recorded). */
     fun saveProgress() {
         val item = exo.currentMediaItem ?: return
         val stream = streamsById[item.mediaId] ?: return
@@ -153,7 +153,7 @@ fun PlayerScreen(request: PlayRequest, vm: MainViewModel, onBack: () -> Unit) {
         vm.recordProgress(stream, exo.currentPosition, duration)
     }
 
-    // Kuyruğu yükle ve oynat
+    // Load the queue and play
     DisposableEffect(exo) {
         val items = request.items.map { s ->
             MediaItem.Builder()
@@ -173,7 +173,7 @@ fun PlayerScreen(request: PlayRequest, vm: MainViewModel, onBack: () -> Unit) {
         }
     }
 
-    // Ayarlardaki ses / altyazı dili tercihleri
+    // Audio / subtitle language preferences from Settings
     LaunchedEffect(exo, audioPref, subtitlePref) {
         val builder = exo.trackSelectionParameters.buildUpon()
         builder.setPreferredAudioLanguage(audioPref.ifEmpty { null })
@@ -187,7 +187,7 @@ fun PlayerScreen(request: PlayRequest, vm: MainViewModel, onBack: () -> Unit) {
         exo.trackSelectionParameters = builder.build()
     }
 
-    // Oynatıcı olayları
+    // Player events
     DisposableEffect(exo) {
         tracks = exo.currentTracks
         val listener = object : Player.Listener {
@@ -222,7 +222,7 @@ fun PlayerScreen(request: PlayRequest, vm: MainViewModel, onBack: () -> Unit) {
                 newPosition: Player.PositionInfo,
                 reason: Int,
             ) {
-                // Bir sonraki bölüme geçildiğinde önceki öğenin kaldığı yeri kaydet
+                // Save the previous item's position when moving to the next episode
                 val old = oldPosition.mediaItem ?: return
                 if (old.mediaId == newPosition.mediaItem?.mediaId) return
                 val stream = streamsById[old.mediaId] ?: return
@@ -255,7 +255,7 @@ fun PlayerScreen(request: PlayRequest, vm: MainViewModel, onBack: () -> Unit) {
         }
     }
 
-    // Filmlerde konumu düzenli kaydet
+    // Save the position regularly for movies
     LaunchedEffect(exo) {
         while (true) {
             delay(10_000)
@@ -263,7 +263,7 @@ fun PlayerScreen(request: PlayRequest, vm: MainViewModel, onBack: () -> Unit) {
         }
     }
 
-    // Uygulama arka plana geçince duraklat (PiP'te devam eder)
+    // Pause when the app goes to the background (keeps playing in PiP)
     DisposableEffect(lifecycleOwner, exo) {
         var wasPlaying = false
         val observer = LifecycleEventObserver { _, event ->
@@ -281,7 +281,7 @@ fun PlayerScreen(request: PlayRequest, vm: MainViewModel, onBack: () -> Unit) {
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    // Tam ekran + yatay yön
+    // Full screen + landscape orientation
     DisposableEffect(activity) {
         val act = activity
         if (act == null) {
@@ -298,7 +298,7 @@ fun PlayerScreen(request: PlayRequest, vm: MainViewModel, onBack: () -> Unit) {
         }
     }
 
-    // Cihazdan altyazı dosyası seç
+    // Pick a subtitle file from the device
     val subtitlePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
             showTracks = false
@@ -435,7 +435,7 @@ fun PlayerScreen(request: PlayRequest, vm: MainViewModel, onBack: () -> Unit) {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Ses / altyazı seçimi
+// Audio / subtitle selection
 // ---------------------------------------------------------------------------------------------
 
 private data class TrackOption(
@@ -462,7 +462,7 @@ private fun trackOptions(tracks: Tracks, type: Int, lang: String): List<TrackOpt
             )
         }
     }
-    // Aynı isimli parçaları numaralandır
+    // Number tracks that have the same name
     val counts = out.groupingBy { it.label }.eachCount()
     val seen = HashMap<String, Int>()
     return out.map { option ->
@@ -586,7 +586,7 @@ private fun OptionRow(label: String, selected: Boolean, onClick: () -> Unit) {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Yardımcılar
+// Helpers
 // ---------------------------------------------------------------------------------------------
 
 private tailrec fun Context.findActivity(): Activity? = when (this) {
@@ -615,7 +615,7 @@ private fun describeError(e: PlaybackException, lang: String): String = when (e.
     else -> Strings.format(lang, "play_generic", e.errorCodeName)
 }
 
-/** Seçilen altyazı dosyasını UTF-8'e çevirip önbelleğe yazar (Türkçe .srt'ler çoğu zaman Windows-1254'tür). */
+/** Converts the chosen subtitle file to UTF-8 and writes it to the cache (Turkish .srt files are often Windows-1254). */
 private fun prepareSubtitleFile(context: Context, uri: Uri): Pair<File, String> {
     val name = context.contentResolver
         .query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)

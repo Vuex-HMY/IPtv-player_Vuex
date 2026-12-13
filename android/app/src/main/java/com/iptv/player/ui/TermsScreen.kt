@@ -49,7 +49,7 @@ fun Context.activityOf(): Activity? {
 }
 
 /**
- * Kullanım koşulları. [readOnly] = Ayarlar'dan açılırsa sadece okunur; ilk açılışta kabul zorunludur.
+ * Terms of use. [readOnly] = opened from Settings (read only); acceptance is required on first launch.
  */
 @Composable
 fun TermsScreen(

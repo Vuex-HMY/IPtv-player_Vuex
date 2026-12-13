@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Kullanım koşulları. `readOnly` = Ayarlar'dan açılırsa; ilk açılışta kabul zorunludur.
+/// Terms of use. `readOnly` = opened from Settings; acceptance is required on first launch.
 struct TermsView: View {
     @EnvironmentObject var model: AppModel
     @Environment(\.dismiss) private var dismiss
@@ -57,7 +57,7 @@ struct TermsView: View {
                     }
                     .buttonStyle(.borderedProminent)
                     .disabled(!checked)
-                    // iOS'ta uygulamayı kod ile kapatmak önerilmez; "Reddet" sadece onayı bekletir.
+                    // Closing the app from code is discouraged on iOS; "Decline" simply keeps waiting for acceptance.
                     Button { checked = false } label: {
                         Text(model.t("terms_decline")).frame(maxWidth: .infinity)
                     }

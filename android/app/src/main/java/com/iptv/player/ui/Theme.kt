@@ -39,7 +39,7 @@ private val LightColors = lightColorScheme(
     outline = Color(0xFF94A3B8),
 )
 
-/** [mode]: "system" (cihaz ayarı), "light" veya "dark". */
+/** [mode]: "system" (follow the device), "light" or "dark". */
 @Composable
 fun resolveDark(mode: String): Boolean = when (mode) {
     "light" -> false

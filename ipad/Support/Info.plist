@@ -2,7 +2,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- Listeler ve yayınlar çoğu zaman http:// adresindedir; iOS'un varsayılan engelini kaldırır -->
+	<!-- Playlists and streams are often plain http://; this lifts iOS's default block -->
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>

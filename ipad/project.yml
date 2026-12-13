@@ -1,4 +1,4 @@
-# XcodeGen tanımı: `xcodegen generate` komutu IPTVPlayer.xcodeproj dosyasını üretir.
+# XcodeGen definition: the `xcodegen generate` command produces IPTVPlayer.xcodeproj.
 name: IPTVPlayer
 options:
   bundleIdPrefix: com.example
@@ -7,7 +7,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    # CocoaPods'un çerçeve kopyalama adımı için gerekli
+    # Required for CocoaPods' framework copy step
     ENABLE_USER_SCRIPT_SANDBOXING: NO
 targets:
   IPTVPlayer:
@@ -17,9 +17,9 @@ targets:
       - path: Sources
     settings:
       base:
-        # !!! Bunu kendine özgü yap (ör. com.adin.iptvplayer); Apple aynı kimliği iki kişiye vermez.
+        # !!! Make this unique (e.g. com.yourname.iptvplayer); Apple does not give the same identifier to two people.
         PRODUCT_BUNDLE_IDENTIFIER: com.example.iptvplayer
-        # Xcode'da Signing & Capabilities > Team'i seçersen burası otomatik dolar; elle yazmak istersen:
+        # Selecting Signing & Capabilities > Team in Xcode fills this in automatically; to set it by hand:
         # DEVELOPMENT_TEAM: XXXXXXXXXX
         CODE_SIGN_STYLE: Automatic
         MARKETING_VERSION: "1.0"

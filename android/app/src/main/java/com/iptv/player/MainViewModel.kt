@@ -81,7 +81,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     private var loadJob: Job? = null
 
-    /** Şu an seçili playlist (yoksa null). */
+    /** The currently selected playlist (null if none). */
     val activePlaylist: Playlist?
         get() = _playlists.value.firstOrNull { it.id == _activeId.value }
 
@@ -99,7 +99,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    // ---- Playlistler ---------------------------------------------------------------------
+    // ---- Playlists ---------------------------------------------------------------------
 
     fun load(force: Boolean, keepOnFailure: Boolean = true) {
         val playlist = activePlaylist
@@ -137,7 +137,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         prefs.activePlaylistId = id
     }
 
-    /** Yeni playlist ekler, onu seçer ve yükler. Ad boşsa "Playlist N" verilir. */
+    /** Adds a new playlist, selects it and loads it. A blank name becomes "Playlist N". */
     fun addPlaylist(name: String, url: String) {
         val cleanName = name.trim().ifEmpty {
             Strings.get(prefs.appLang, "playlist_default_name") + " " + (_playlists.value.size + 1)
@@ -148,7 +148,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         load(force = true, keepOnFailure = false)
     }
 
-    /** Ad ve/veya linki günceller. Seçili playlist'in linki değiştiyse (veya [forceReload]) yeniden yükler. */
+    /** Updates the name and/or link. Reloads if the selected playlist's link changed (or [forceReload]). */
     fun updatePlaylist(id: String, name: String, url: String, forceReload: Boolean = false) {
         val old = _playlists.value.firstOrNull { it.id == id } ?: return
         val newUrl = url.trim()
@@ -183,7 +183,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         load(force = false, keepOnFailure = false)
     }
 
-    // ---- Favoriler -----------------------------------------------------------------------
+    // ---- Favorites -----------------------------------------------------------------------
 
     fun toggleFavorite(id: String) {
         val updated = _favorites.value.toMutableSet()
@@ -192,7 +192,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         prefs.saveFavorites(updated)
     }
 
-    // ---- Görünüm, dil, ilk açılış --------------------------------------------------------
+    // ---- Appearance, language, first launch --------------------------------------------------------
 
     fun setAppLang(code: String) {
         prefs.appLang = code
@@ -230,15 +230,15 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         _subtitleLang.value = code
     }
 
-    // ---- İzleme geçmişi -------------------------------------------------------------------
+    // ---- Watch history -------------------------------------------------------------------
 
-    /** Kaldığın yer (ms). İzlenmiş bitmişse veya kayıt yoksa 0 = baştan. */
+    /** Resume position (ms). 0 = from the start if finished or not recorded. */
     fun resumePosition(id: String): Long {
         val e = _history.value.firstOrNull { it.stream.id == id } ?: return 0L
         return if (e.finished) 0L else e.positionMs
     }
 
-    /** Oynatıcıdan gelen konumu geçmişe yazar. Canlı yayınlar geçmişe girmez. */
+    /** Writes the position reported by the player to the history. Live streams are not recorded. */
     fun recordProgress(stream: Stream, positionMs: Long, durationMs: Long) {
         if (stream.kind == Kind.LIVE || durationMs <= 0L) return
         val finished = positionMs >= durationMs - 30_000L

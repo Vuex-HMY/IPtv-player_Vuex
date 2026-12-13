@@ -3,7 +3,7 @@ import AVFoundation
 import UIKit
 import MobileVLCKit
 
-// MARK: - Oynatıcı modeli (VLC)
+// MARK: - Player model (VLC)
 
 struct TrackOption: Identifiable, Equatable {
     let id: Int32
@@ -36,7 +36,7 @@ final class PlayerModel: NSObject, ObservableObject, VLCMediaPlayerDelegate {
     var hasQueue: Bool { items.count > 1 }
     var isLive: Bool { items.indices.contains(index) && items[index].kind == .live }
 
-    // MARK: Başlat / durdur
+    // MARK: Start / stop
 
     func start(items: [Stream], index: Int, model: AppModel) {
         self.items = items
@@ -100,7 +100,7 @@ final class PlayerModel: NSObject, ObservableObject, VLCMediaPlayerDelegate {
     func next() { open(index + 1) }
     func previous() { open(index - 1) }
 
-    // MARK: Kontroller
+    // MARK: Controls
 
     func togglePlay() {
         if player.isPlaying {
@@ -130,7 +130,7 @@ final class PlayerModel: NSObject, ObservableObject, VLCMediaPlayerDelegate {
         seek(toMs: positionMs + seconds * 1000)
     }
 
-    // MARK: Kaldığın yer
+    // MARK: Resume position
 
     func saveProgress() {
         guard let model, items.indices.contains(index) else { return }
@@ -139,7 +139,7 @@ final class PlayerModel: NSObject, ObservableObject, VLCMediaPlayerDelegate {
         model.recordProgress(stream: stream, positionMs: positionMs, durationMs: durationMs)
     }
 
-    // MARK: VLC olayları
+    // MARK: VLC events
 
     nonisolated func mediaPlayerStateChanged(_ aNotification: Notification!) {
         Task { @MainActor [weak self] in self?.handleStateChange() }
@@ -214,7 +214,7 @@ final class PlayerModel: NSObject, ObservableObject, VLCMediaPlayerDelegate {
         }
     }
 
-    // MARK: Ses ve altyazı
+    // MARK: Audio and subtitles
 
     private func ints(_ a: [Any]?) -> [Int32] {
         (a ?? []).compactMap { ($0 as? NSNumber)?.int32Value }
@@ -253,7 +253,7 @@ final class PlayerModel: NSObject, ObservableObject, VLCMediaPlayerDelegate {
         refreshTracks()
     }
 
-    /// `nil` = altyazıyı kapat
+    /// `nil` = turn subtitles off
     func selectSubtitle(_ id: Int32?) {
         player.currentVideoSubTitleIndex = id ?? -1
         refreshTracks()
@@ -272,7 +272,7 @@ final class PlayerModel: NSObject, ObservableObject, VLCMediaPlayerDelegate {
         return candidates.compactMap { $0?.lowercased() }.contains { !$0.isEmpty && n.contains($0) }
     }
 
-    /// Ayarlardaki varsayılan ses ve altyazı dilini, parçalar belirdikçe bir kez uygular.
+    /// Applies the default audio and subtitle language from Settings once, as tracks appear.
     private func tryApplyPreferences() {
         guard !prefsApplied, let model, !(audioTracks.isEmpty && subtitleTracks.isEmpty) else { return }
         var audioDone = true
@@ -297,7 +297,7 @@ final class PlayerModel: NSObject, ObservableObject, VLCMediaPlayerDelegate {
         if audioDone && subDone { prefsApplied = true }
     }
 
-    /// Cihazdan seçilen .srt/.vtt/.ass dosyasını UTF-8'e çevirip oynatıcıya ekler.
+    /// Converts the .srt/.vtt/.ass file chosen from the device to UTF-8 and adds it to the player.
     func addSubtitle(from url: URL) throws {
         let accessing = url.startAccessingSecurityScopedResource()
         defer { if accessing { url.stopAccessingSecurityScopedResource() } }
@@ -319,7 +319,7 @@ final class PlayerModel: NSObject, ObservableObject, VLCMediaPlayerDelegate {
     }
 }
 
-// MARK: - VLC görüntü yüzeyi
+// MARK: - VLC video surface
 
 struct VLCVideoView: UIViewRepresentable {
     let player: VLCMediaPlayer
@@ -334,7 +334,7 @@ struct VLCVideoView: UIViewRepresentable {
     func updateUIView(_ uiView: UIView, context: Context) {}
 }
 
-// MARK: - Oynatıcı ekranı
+// MARK: - Player screen
 
 struct PlayerScreen: View {
     @EnvironmentObject var model: AppModel
@@ -420,7 +420,7 @@ struct PlayerScreen: View {
         }
     }
 
-    // MARK: Kontrol katmanı
+    // MARK: Control overlay
 
     private var controls: some View {
         VStack {
@@ -535,7 +535,7 @@ struct PlayerScreen: View {
     }
 }
 
-// MARK: - Ses ve altyazı seçimi
+// MARK: - Audio and subtitle selection
 
 struct TrackSheet: View {
     @EnvironmentObject var model: AppModel
@@ -565,7 +565,7 @@ struct TrackSheet: View {
                     }
                     Button {
                         dismiss()
-                        // Seçici, sayfa kapandıktan sonra açılsın
+                        // Open the picker only after the sheet has closed
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { importing = true }
                     } label: {
                         Label(model.t("add_subtitle_file"), systemImage: "folder")

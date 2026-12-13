@@ -1,4 +1,4 @@
-// OTOMATİK ÜRETİLDİ (gen_v2.py) — elle değiştirme.
+// GENERATED FILE - do not edit by hand.
 package com.iptv.player.ui
 
 object Strings {
