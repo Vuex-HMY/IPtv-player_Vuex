@@ -11,7 +11,7 @@ A simple, ad-free **M3U / IPTV player** for **Android** (Kotlin, Jetpack Compose
 
 **Just want to try it?** Download the ready-made APK, no Android Studio needed:
 
-👉 **[Download Vuex-IPTV-Player-v1.0.apk](https://github.com/Vuex-HMY/IPtv-player_Vuex/raw/main/releases/Vuex-IPTV-Player-v1.0.apk)** (21 MB, in the [`releases/`](releases) folder)
+👉 **[Download Vuex-IPTV-Player-v1.1.apk](https://github.com/Vuex-HMY/IPtv-player_Vuex/raw/main/releases/Vuex-IPTV-Player-v1.1.apk)** (21 MB, in the [`releases/`](releases) folder)
 
 How to install:
 1. Open the link on your Android phone (Android 8 or newer) and download the `.apk` file.
