@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
@@ -224,6 +225,7 @@ fun SetupScreen(
     var name by rememberSaveable { mutableStateOf(initialName) }
     var url by rememberSaveable { mutableStateOf(initialUrl) }
     var schemeError by rememberSaveable { mutableStateOf(false) }
+    val onUrlChange = rememberPasteAwareChange({ url }) { url = it }
 
     fun submit() {
         val trimmed = url.trim()
@@ -241,6 +243,7 @@ fun SetupScreen(
         modifier = Modifier
             .fillMaxSize()
             .systemBarsPadding()
+            .imePadding() // keep the fields above the on-screen keyboard
             .verticalScroll(rememberScrollState())
             .padding(24.dp),
         verticalArrangement = Arrangement.Center,
@@ -272,7 +275,7 @@ fun SetupScreen(
         Spacer(Modifier.height(8.dp))
         OutlinedTextField(
             value = url,
-            onValueChange = { url = it },
+            onValueChange = onUrlChange,
             label = { Text(t("m3u_link")) },
             placeholder = { Text("http://...") },
             singleLine = true,

@@ -64,6 +64,7 @@ struct SetupView: View {
     @State private var name = ""
     @State private var url = ""
     @State private var schemeError = false
+    @FocusState private var urlFocused: Bool
 
     var body: some View {
         ScrollView {
@@ -87,6 +88,11 @@ struct SetupView: View {
                     .autocorrectionDisabled()
                     .submitLabel(.done)
                     .onSubmit(submit)
+                    .focused($urlFocused)
+                    // A pasted link arrives in one go: close the keyboard so the whole field is visible.
+                    .onChange(of: url) { old, new in
+                        if new.count - old.count > 1 { urlFocused = false }
+                    }
 
                 if schemeError {
                     Text(model.t("err_link_scheme")).font(.footnote).foregroundStyle(.red)
@@ -112,6 +118,7 @@ struct SetupView: View {
             .padding(24)
             .frame(maxWidth: .infinity, minHeight: 500)
         }
+        .scrollDismissesKeyboard(.interactively)
     }
 
     private func submit() {
@@ -173,6 +180,7 @@ struct PlaylistEditor: View {
     @State private var name = ""
     @State private var url = ""
     @State private var schemeError = false
+    @FocusState private var urlFocused: Bool
 
     var body: some View {
         NavigationStack {
@@ -183,6 +191,10 @@ struct PlaylistEditor: View {
                         .keyboardType(.URL)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
+                        .focused($urlFocused)
+                        .onChange(of: url) { old, new in
+                            if new.count - old.count > 1 { urlFocused = false }
+                        }
                 } footer: {
                     if schemeError {
                         Text(model.t("err_link_scheme")).foregroundStyle(.red)
