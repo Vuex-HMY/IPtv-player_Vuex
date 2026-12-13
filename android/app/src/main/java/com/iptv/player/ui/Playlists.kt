@@ -20,10 +20,31 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.iptv.player.data.Playlist
+
+/**
+ * Wraps a text field's onValueChange: when several characters arrive at once (a pasted link),
+ * the keyboard is closed automatically so the whole field stays visible.
+ */
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+fun rememberPasteAwareChange(current: () -> String, onChange: (String) -> Unit): (String) -> Unit {
+    val focus = LocalFocusManager.current
+    val keyboard = LocalSoftwareKeyboardController.current
+    return { new ->
+        if (new.length - current().length > 1) {
+            keyboard?.hide()
+            focus.clearFocus()
+        }
+        onChange(new)
+    }
+}
 
 /** Add / edit playlist dialog (name + M3U link). */
 @Composable
@@ -35,6 +56,8 @@ fun PlaylistDialog(
     var name by rememberSaveable { mutableStateOf(initial?.name ?: "") }
     var url by rememberSaveable { mutableStateOf(initial?.url ?: "") }
     var schemeError by rememberSaveable { mutableStateOf(false) }
+
+    val onUrlChange = rememberPasteAwareChange({ url }) { url = it; schemeError = false }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -51,7 +74,7 @@ fun PlaylistDialog(
                 Spacer(Modifier.height(8.dp))
                 OutlinedTextField(
                     value = url,
-                    onValueChange = { url = it; schemeError = false },
+                    onValueChange = onUrlChange,
                     label = { Text(t("m3u_link")) },
                     placeholder = { Text("http://...") },
                     singleLine = true,
