@@ -16,6 +16,7 @@ A simple, ad-free **M3U / IPTV player** for **Android** (Kotlin, Jetpack Compose
 - Light, dark or follow-system theme
 - Terms-of-use screen on first launch (must be accepted) and a short in-app guide
 - Picture-in-picture on Android
+- Android: optional (off by default) setting to accept expired / self-signed https certificates for providers that need it
 
 ## Supported languages
 

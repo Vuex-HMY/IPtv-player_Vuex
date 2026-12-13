@@ -32,6 +32,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -64,6 +65,7 @@ fun SettingsScreen(
     val subtitle by vm.subtitleLang.collectAsStateWithLifecycle()
     val history by vm.history.collectAsStateWithLifecycle()
     val themeMode by vm.themeMode.collectAsStateWithLifecycle()
+    val allowInvalidSsl by vm.allowInvalidSsl.collectAsStateWithLifecycle()
     val playlists by vm.playlists.collectAsStateWithLifecycle()
     val activeId by vm.activeId.collectAsStateWithLifecycle()
     var editTarget by remember { mutableStateOf<Playlist?>(null) }
@@ -183,6 +185,19 @@ fun SettingsScreen(
                 Spacer(Modifier.width(8.dp))
                 Text(t("refresh_list"))
             }
+
+            HorizontalDivider()
+
+            Text(t("security_section"), style = MaterialTheme.typography.titleMedium)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(t("allow_invalid_ssl"), modifier = Modifier.weight(1f))
+                Switch(checked = allowInvalidSsl, onCheckedChange = vm::setAllowInvalidSsl)
+            }
+            Text(
+                t("allow_invalid_ssl_hint"),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
 
             HorizontalDivider()
 

@@ -129,6 +129,10 @@ object Strings {
         "help_section" to "Yardım",
         "about_section" to "Hakkında",
         "project_of" to "Project of Vuexhmy",
+        "security_section" to "Güvenlik",
+        "allow_invalid_ssl" to "Geçersiz https sertifikalarına izin ver",
+        "allow_invalid_ssl_hint" to "Yalnızca sağlayıcın süresi dolmuş veya kendi imzalı sertifika kullanıyorsa aç. Güvenliği azaltır; varsayılan olarak kapalıdır.",
+        "err_ssl" to "Güvenli (https) bağlantı kurulamadı: {0}\nSağlayıcının sertifikası geçersiz olabilir. Gerekirse Ayarlar > Güvenlik'ten geçersiz sertifikalara izin ver.",
     )
 
     private val en: Map<String, String> = mapOf(
@@ -258,6 +262,10 @@ object Strings {
         "help_section" to "Help",
         "about_section" to "About",
         "project_of" to "Project of Vuexhmy",
+        "security_section" to "Security",
+        "allow_invalid_ssl" to "Allow invalid https certificates",
+        "allow_invalid_ssl_hint" to "Turn on only if your provider uses an expired or self-signed certificate. This reduces security and is off by default.",
+        "err_ssl" to "Could not establish a secure (https) connection: {0}\nThe provider's certificate may be invalid. If needed, allow invalid certificates in Settings > Security.",
     )
 
     private val de: Map<String, String> = mapOf(
@@ -387,6 +395,10 @@ object Strings {
         "help_section" to "Hilfe",
         "about_section" to "Info",
         "project_of" to "Project of Vuexhmy",
+        "security_section" to "Sicherheit",
+        "allow_invalid_ssl" to "Ungültige https-Zertifikate erlauben",
+        "allow_invalid_ssl_hint" to "Nur aktivieren, wenn dein Anbieter ein abgelaufenes oder selbst signiertes Zertifikat verwendet. Das verringert die Sicherheit und ist standardmäßig aus.",
+        "err_ssl" to "Sichere (https) Verbindung nicht möglich: {0}\nDas Zertifikat des Anbieters ist evtl. ungültig. Bei Bedarf unter Einstellungen > Sicherheit ungültige Zertifikate erlauben.",
     )
 
     private val es: Map<String, String> = mapOf(
@@ -516,6 +528,10 @@ object Strings {
         "help_section" to "Ayuda",
         "about_section" to "Acerca de",
         "project_of" to "Project of Vuexhmy",
+        "security_section" to "Seguridad",
+        "allow_invalid_ssl" to "Permitir certificados https no válidos",
+        "allow_invalid_ssl_hint" to "Actívalo solo si tu proveedor usa un certificado caducado o autofirmado. Reduce la seguridad y está desactivado por defecto.",
+        "err_ssl" to "No se pudo establecer una conexión segura (https): {0}\nEl certificado del proveedor puede no ser válido. Si hace falta, permite certificados no válidos en Ajustes > Seguridad.",
     )
 
     private val fr: Map<String, String> = mapOf(
@@ -645,6 +661,10 @@ object Strings {
         "help_section" to "Aide",
         "about_section" to "À propos",
         "project_of" to "Project of Vuexhmy",
+        "security_section" to "Sécurité",
+        "allow_invalid_ssl" to "Autoriser les certificats https invalides",
+        "allow_invalid_ssl_hint" to "À activer uniquement si ton fournisseur utilise un certificat expiré ou auto-signé. Cela réduit la sécurité ; désactivé par défaut.",
+        "err_ssl" to "Impossible d'établir une connexion sécurisée (https) : {0}\nLe certificat du fournisseur est peut-être invalide. Si besoin, autorise les certificats invalides dans Réglages > Sécurité.",
     )
 
     private val it: Map<String, String> = mapOf(
@@ -774,6 +794,10 @@ object Strings {
         "help_section" to "Aiuto",
         "about_section" to "Informazioni",
         "project_of" to "Project of Vuexhmy",
+        "security_section" to "Sicurezza",
+        "allow_invalid_ssl" to "Consenti certificati https non validi",
+        "allow_invalid_ssl_hint" to "Attivalo solo se il tuo fornitore usa un certificato scaduto o autofirmato. Riduce la sicurezza ed è disattivato per impostazione predefinita.",
+        "err_ssl" to "Impossibile stabilire una connessione sicura (https): {0}\nIl certificato del fornitore potrebbe non essere valido. Se serve, consenti i certificati non validi in Impostazioni > Sicurezza.",
     )
 
     private val nl: Map<String, String> = mapOf(
@@ -903,6 +927,10 @@ object Strings {
         "help_section" to "Help",
         "about_section" to "Over",
         "project_of" to "Project of Vuexhmy",
+        "security_section" to "Beveiliging",
+        "allow_invalid_ssl" to "Ongeldige https-certificaten toestaan",
+        "allow_invalid_ssl_hint" to "Zet dit alleen aan als je aanbieder een verlopen of zelfondertekend certificaat gebruikt. Dit verlaagt de beveiliging en staat standaard uit.",
+        "err_ssl" to "Kon geen beveiligde (https) verbinding maken: {0}\nHet certificaat van de aanbieder is mogelijk ongeldig. Sta indien nodig ongeldige certificaten toe via Instellingen > Beveiliging.",
     )
 
     private val pl: Map<String, String> = mapOf(
@@ -1032,6 +1060,10 @@ object Strings {
         "help_section" to "Pomoc",
         "about_section" to "Informacje",
         "project_of" to "Project of Vuexhmy",
+        "security_section" to "Bezpieczeństwo",
+        "allow_invalid_ssl" to "Zezwalaj na nieprawidłowe certyfikaty https",
+        "allow_invalid_ssl_hint" to "Włącz tylko wtedy, gdy dostawca używa wygasłego lub samopodpisanego certyfikatu. Obniża to bezpieczeństwo i jest domyślnie wyłączone.",
+        "err_ssl" to "Nie udało się nawiązać bezpiecznego połączenia (https): {0}\nCertyfikat dostawcy może być nieprawidłowy. W razie potrzeby zezwól na nieprawidłowe certyfikaty w Ustawienia > Bezpieczeństwo.",
     )
 
     private val pt: Map<String, String> = mapOf(
@@ -1161,6 +1193,10 @@ object Strings {
         "help_section" to "Ajuda",
         "about_section" to "Acerca de",
         "project_of" to "Project of Vuexhmy",
+        "security_section" to "Segurança",
+        "allow_invalid_ssl" to "Permitir certificados https inválidos",
+        "allow_invalid_ssl_hint" to "Ative apenas se o seu fornecedor usar um certificado expirado ou autoassinado. Reduz a segurança e vem desativado por padrão.",
+        "err_ssl" to "Não foi possível estabelecer uma ligação segura (https): {0}\nO certificado do fornecedor pode ser inválido. Se necessário, permita certificados inválidos em Definições > Segurança.",
     )
 
     fun get(lang: String, key: String): String {

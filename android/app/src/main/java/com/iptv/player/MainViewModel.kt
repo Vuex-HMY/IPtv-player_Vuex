@@ -62,6 +62,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val _termsAccepted = MutableStateFlow(prefs.termsAcceptedVersion >= Prefs.TERMS_VERSION)
     val termsAccepted: StateFlow<Boolean> = _termsAccepted.asStateFlow()
 
+    private val _allowInvalidSsl = MutableStateFlow(prefs.allowInvalidSsl)
+    val allowInvalidSsl: StateFlow<Boolean> = _allowInvalidSsl.asStateFlow()
+
+    init { com.iptv.player.data.TlsTrust.apply(prefs.allowInvalidSsl) }
+
     private val _guideSeen = MutableStateFlow(prefs.guideSeen)
     val guideSeen: StateFlow<Boolean> = _guideSeen.asStateFlow()
 
@@ -204,6 +209,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         _termsAccepted.value = true
     }
 
+    fun setAllowInvalidSsl(value: Boolean) {
+        prefs.allowInvalidSsl = value
+        _allowInvalidSsl.value = value
+        com.iptv.player.data.TlsTrust.apply(value)
+    }
+
     fun markGuideSeen() {
         prefs.guideSeen = true
         _guideSeen.value = true
@@ -262,6 +273,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             is UnknownHostException -> Strings.get(lang, "err_unknown_host")
             is SocketTimeoutException -> Strings.get(lang, "err_timeout")
             is java.net.MalformedURLException -> Strings.get(lang, "err_bad_url")
+            is javax.net.ssl.SSLException -> Strings.format(lang, "err_ssl", e.message ?: "")
             else -> e.message ?: Strings.get(lang, "err_unknown")
         }
     }

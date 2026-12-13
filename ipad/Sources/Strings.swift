@@ -129,6 +129,10 @@ enum Strings {
         "help_section": "Yardım",
         "about_section": "Hakkında",
         "project_of": "Project of Vuexhmy",
+        "security_section": "Güvenlik",
+        "allow_invalid_ssl": "Geçersiz https sertifikalarına izin ver",
+        "allow_invalid_ssl_hint": "Yalnızca sağlayıcın süresi dolmuş veya kendi imzalı sertifika kullanıyorsa aç. Güvenliği azaltır; varsayılan olarak kapalıdır.",
+        "err_ssl": "Güvenli (https) bağlantı kurulamadı: {0}\nSağlayıcının sertifikası geçersiz olabilir. Gerekirse Ayarlar > Güvenlik'ten geçersiz sertifikalara izin ver.",
     ]
 
     static let en: [String: String] = [
@@ -258,6 +262,10 @@ enum Strings {
         "help_section": "Help",
         "about_section": "About",
         "project_of": "Project of Vuexhmy",
+        "security_section": "Security",
+        "allow_invalid_ssl": "Allow invalid https certificates",
+        "allow_invalid_ssl_hint": "Turn on only if your provider uses an expired or self-signed certificate. This reduces security and is off by default.",
+        "err_ssl": "Could not establish a secure (https) connection: {0}\nThe provider's certificate may be invalid. If needed, allow invalid certificates in Settings > Security.",
     ]
 
     static let de: [String: String] = [
@@ -387,6 +395,10 @@ enum Strings {
         "help_section": "Hilfe",
         "about_section": "Info",
         "project_of": "Project of Vuexhmy",
+        "security_section": "Sicherheit",
+        "allow_invalid_ssl": "Ungültige https-Zertifikate erlauben",
+        "allow_invalid_ssl_hint": "Nur aktivieren, wenn dein Anbieter ein abgelaufenes oder selbst signiertes Zertifikat verwendet. Das verringert die Sicherheit und ist standardmäßig aus.",
+        "err_ssl": "Sichere (https) Verbindung nicht möglich: {0}\nDas Zertifikat des Anbieters ist evtl. ungültig. Bei Bedarf unter Einstellungen > Sicherheit ungültige Zertifikate erlauben.",
     ]
 
     static let es: [String: String] = [
@@ -516,6 +528,10 @@ enum Strings {
         "help_section": "Ayuda",
         "about_section": "Acerca de",
         "project_of": "Project of Vuexhmy",
+        "security_section": "Seguridad",
+        "allow_invalid_ssl": "Permitir certificados https no válidos",
+        "allow_invalid_ssl_hint": "Actívalo solo si tu proveedor usa un certificado caducado o autofirmado. Reduce la seguridad y está desactivado por defecto.",
+        "err_ssl": "No se pudo establecer una conexión segura (https): {0}\nEl certificado del proveedor puede no ser válido. Si hace falta, permite certificados no válidos en Ajustes > Seguridad.",
     ]
 
     static let fr: [String: String] = [
@@ -645,6 +661,10 @@ enum Strings {
         "help_section": "Aide",
         "about_section": "À propos",
         "project_of": "Project of Vuexhmy",
+        "security_section": "Sécurité",
+        "allow_invalid_ssl": "Autoriser les certificats https invalides",
+        "allow_invalid_ssl_hint": "À activer uniquement si ton fournisseur utilise un certificat expiré ou auto-signé. Cela réduit la sécurité ; désactivé par défaut.",
+        "err_ssl": "Impossible d'établir une connexion sécurisée (https) : {0}\nLe certificat du fournisseur est peut-être invalide. Si besoin, autorise les certificats invalides dans Réglages > Sécurité.",
     ]
 
     static let it: [String: String] = [
@@ -774,6 +794,10 @@ enum Strings {
         "help_section": "Aiuto",
         "about_section": "Informazioni",
         "project_of": "Project of Vuexhmy",
+        "security_section": "Sicurezza",
+        "allow_invalid_ssl": "Consenti certificati https non validi",
+        "allow_invalid_ssl_hint": "Attivalo solo se il tuo fornitore usa un certificato scaduto o autofirmato. Riduce la sicurezza ed è disattivato per impostazione predefinita.",
+        "err_ssl": "Impossibile stabilire una connessione sicura (https): {0}\nIl certificato del fornitore potrebbe non essere valido. Se serve, consenti i certificati non validi in Impostazioni > Sicurezza.",
     ]
 
     static let nl: [String: String] = [
@@ -903,6 +927,10 @@ enum Strings {
         "help_section": "Help",
         "about_section": "Over",
         "project_of": "Project of Vuexhmy",
+        "security_section": "Beveiliging",
+        "allow_invalid_ssl": "Ongeldige https-certificaten toestaan",
+        "allow_invalid_ssl_hint": "Zet dit alleen aan als je aanbieder een verlopen of zelfondertekend certificaat gebruikt. Dit verlaagt de beveiliging en staat standaard uit.",
+        "err_ssl": "Kon geen beveiligde (https) verbinding maken: {0}\nHet certificaat van de aanbieder is mogelijk ongeldig. Sta indien nodig ongeldige certificaten toe via Instellingen > Beveiliging.",
     ]
 
     static let pl: [String: String] = [
@@ -1032,6 +1060,10 @@ enum Strings {
         "help_section": "Pomoc",
         "about_section": "Informacje",
         "project_of": "Project of Vuexhmy",
+        "security_section": "Bezpieczeństwo",
+        "allow_invalid_ssl": "Zezwalaj na nieprawidłowe certyfikaty https",
+        "allow_invalid_ssl_hint": "Włącz tylko wtedy, gdy dostawca używa wygasłego lub samopodpisanego certyfikatu. Obniża to bezpieczeństwo i jest domyślnie wyłączone.",
+        "err_ssl": "Nie udało się nawiązać bezpiecznego połączenia (https): {0}\nCertyfikat dostawcy może być nieprawidłowy. W razie potrzeby zezwól na nieprawidłowe certyfikaty w Ustawienia > Bezpieczeństwo.",
     ]
 
     static let pt: [String: String] = [
@@ -1161,6 +1193,10 @@ enum Strings {
         "help_section": "Ajuda",
         "about_section": "Acerca de",
         "project_of": "Project of Vuexhmy",
+        "security_section": "Segurança",
+        "allow_invalid_ssl": "Permitir certificados https inválidos",
+        "allow_invalid_ssl_hint": "Ative apenas se o seu fornecedor usar um certificado expirado ou autoassinado. Reduz a segurança e vem desativado por padrão.",
+        "err_ssl": "Não foi possível estabelecer uma ligação segura (https): {0}\nO certificado do fornecedor pode ser inválido. Se necessário, permita certificados inválidos em Definições > Segurança.",
     ]
 
     static func get(_ lang: String, _ key: String) -> String {

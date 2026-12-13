@@ -78,6 +78,10 @@ class Prefs(context: Context) {
             sp.edit().putInt("terms_version", value).apply()
         }
 
+    var allowInvalidSsl: Boolean
+        get() = prefs.getBoolean("allow_invalid_ssl", false)
+        set(v) = prefs.edit().putBoolean("allow_invalid_ssl", v).apply()
+
     var guideSeen: Boolean
         get() = sp.getBoolean("guide_seen", false)
         set(value) {
