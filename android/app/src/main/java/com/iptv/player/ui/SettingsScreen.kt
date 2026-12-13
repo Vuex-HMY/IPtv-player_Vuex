@@ -208,7 +208,7 @@ fun SettingsScreen(
             HorizontalDivider()
 
             Text(
-                "VEUX IPTV Player",
+                "Vuex IPTV Player",
                 style = MaterialTheme.typography.labelLarge,
                 modifier = Modifier.align(Alignment.CenterHorizontally),
             )

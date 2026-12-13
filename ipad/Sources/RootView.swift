@@ -71,7 +71,7 @@ struct SetupView: View {
                 Image(systemName: "tv")
                     .font(.system(size: 64))
                     .foregroundStyle(.tint)
-                Text("VEUX IPTV Player").font(.largeTitle.bold())
+                Text("Vuex IPTV Player").font(.largeTitle.bold())
                 Text(model.t("setup_subtitle"))
                     .font(.body)
                     .foregroundStyle(.secondary)

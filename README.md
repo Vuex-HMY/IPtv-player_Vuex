@@ -1,4 +1,4 @@
-# VEUX IPTV Player
+# Vuex IPTV Player
 
 A simple, ad-free **M3U / IPTV player** for **Android** (Kotlin, Jetpack Compose, Media3) and **iPad / iPhone** (SwiftUI, VLC).
 
@@ -6,6 +6,20 @@ A simple, ad-free **M3U / IPTV player** for **Android** (Kotlin, Jetpack Compose
 
 > ⚠️ This app is only a **media player**. It ships with **no channels, no playlists and no content**.
 > Use it only with content you are legally allowed to watch. The author is not responsible for any illegal use.
+
+## Download (Android APK)
+
+**Just want to try it?** Download the ready-made APK, no Android Studio needed:
+
+👉 **[Latest release → Vuex-IPTV-Player-v1.0.apk](https://github.com/Vuex-HMY/IPtv-player_Vuex/releases/latest)**
+
+How to install:
+1. Open the link on your Android phone (Android 8 or newer) and download the `.apk` file.
+2. Open the file. If Android asks, allow installing apps from this source (Chrome / Files) and confirm.
+3. If you installed an older build before, uninstall it first.
+4. Open **Vuex IPTV Player**, accept the terms, and add your own M3U link.
+
+The APK is a debug-signed build for personal use and is not from the Play Store. It has been checked for integrity but, at the time of writing, only tested on the author's own phone. iPad / iPhone has no ready-made build (see below).
 
 ## Features
 

@@ -109,7 +109,7 @@ struct SettingsView: View {
                 }
 
                 Section(model.t("about_section")) {
-                    Text("VEUX IPTV Player")
+                    Text("Vuex IPTV Player")
                     Text(model.t("project_of")).foregroundStyle(.secondary)
                 }
             }

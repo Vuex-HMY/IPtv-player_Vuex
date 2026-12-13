@@ -253,7 +253,7 @@ fun SetupScreen(
             modifier = Modifier.size(64.dp),
         )
         Spacer(Modifier.height(12.dp))
-        Text("VEUX IPTV Player", style = MaterialTheme.typography.headlineMedium)
+        Text("Vuex IPTV Player", style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(8.dp))
         Text(
             t("setup_subtitle"),

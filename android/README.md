@@ -1,4 +1,4 @@
-# VEUX IPTV Player (Android)
+# Vuex IPTV Player (Android)
 
 An M3U player built with Kotlin, Jetpack Compose and Media3 (ExoPlayer): **live TV, movies, series**, **audio language and subtitle selection**, favorites, search, watch history and picture-in-picture.
 

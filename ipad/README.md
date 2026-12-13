@@ -1,4 +1,4 @@
-# VEUX IPTV Player (iPad / iPhone)
+# Vuex IPTV Player (iPad / iPhone)
 
 A SwiftUI app for your own M3U link: **live TV, movies, series**, audio and subtitle selection, **watch history with resume**, favorites, search, a 9-language interface (see below), light/dark/system theme, several named playlists, a terms-of-use screen and an in-app guide. The playback engine is VLC (`.mkv`, raw `.ts`, multiple audio tracks and embedded subtitles open without problems).
 
