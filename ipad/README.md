@@ -1,68 +1,74 @@
-# IPTV Player (iPad / iPhone)
+# VEUX IPTV Player (iPad / iPhone)
 
-M3U linkinle çalışan SwiftUI uygulaması: **Canlı TV, Filmler, Diziler**, ses ve altyazı seçimi, **izleme geçmişi (kaldığın yerden devam)**, favoriler, arama ve **9 dilli arayüz** (TR, EN, DE, ES, FR, IT, NL, PL, PT), açık/koyu/sistem teması, birden fazla isimli playlist, ilk açılışta kullanım koşulları ve kılavuz. Oynatıcı motoru VLC'dir (.mkv, ham .ts, çoklu ses ve gömülü altyazı sorunsuz açılır).
+A SwiftUI app for your own M3U link: **live TV, movies, series**, audio and subtitle selection, **watch history with resume**, favorites, search, a 9-language interface (see below), light/dark/system theme, several named playlists, a terms-of-use screen and an in-app guide. The playback engine is VLC (`.mkv`, raw `.ts`, multiple audio tracks and embedded subtitles open without problems).
 
-## Gerekenler
+> ⚠️ **Not tested.** This version has not been compiled or run on a real device by the author. It may need fixes.
 
-- Bir **Mac** ve ücretsiz **Xcode** (Mac App Store). iPad uygulaması yalnızca Xcode ile derlenebilir.
-- Ücretsiz bir **Apple ID**. Ücretsiz hesapla kurulan uygulama **7 gün** çalışır, sonra aynı adımla yeniden kurman gerekir. Yıllık 99 dolarlık Apple Developer Program ile bu süre 1 yıl olur ve TestFlight kullanabilirsin.
+## Supported languages
 
-## Kurulum (Terminal'de)
+Türkçe (`tr`), English (`en`), Deutsch (`de`), Español (`es`), Français (`fr`), Italiano (`it`), Nederlands (`nl`), Polski (`pl`), Português (`pt`). Default is the device language (English if unsupported); change it in **Settings > App language**. Translations are machine-generated and not reviewed by native speakers.
 
-Homebrew yoksa önce https://brew.sh adresindeki komutu çalıştır.
+## Requirements
+
+- A **Mac** with the free **Xcode** (Mac App Store). The iPad app can only be built with Xcode.
+- A free **Apple ID**. Apps installed with a free account work for **7 days** and must then be reinstalled the same way. The paid Apple Developer Program ($99/year) extends this to 1 year and allows TestFlight.
+
+## Setup (Terminal)
+
+If you do not have Homebrew, run the command from https://brew.sh first.
 
 ```bash
 brew install xcodegen cocoapods
-cd IPTVPlayer-iPad
+cd ipad
 xcodegen generate
 pod install
 open IPTVPlayer.xcworkspace
 ```
 
-> Her zaman `.xcworkspace` dosyasını aç, `.xcodeproj` dosyasını değil.
+> Always open the `.xcworkspace` file, not the `.xcodeproj`.
 
-## iPad'e yükleme
+## Install on the iPad
 
-1. iPad'de **Ayarlar > Gizlilik ve Güvenlik > Geliştirici Modu**'nu aç (iPad yeniden başlar).
-2. iPad'i kabloyla Mac'e bağla, "Bu bilgisayara güven"e dokun.
-3. Xcode'da sol listeden **IPTVPlayer** projesini, sonra **IPTVPlayer** hedefini seç, **Signing & Capabilities** sekmesine gir:
-   - **Team**: Add an Account ile Apple ID'ni ekleyip seç.
-   - **Bundle Identifier**: `com.example.iptvplayer` yerine kendine özgü bir şey yaz (ör. `com.adin.iptvplayer`).
-4. Üstteki cihaz listesinden iPad'ini seç, **Run ▶** düğmesine bas. (Simülatörde değil, gerçek iPad'de çalıştır: VLC çerçevesi Apple Silicon simülatörünü desteklemeyebilir.)
-5. İlk açılışta iPad "Güvenilmeyen geliştirici" derse: **Ayarlar > Genel > VPN ve Aygıt Yönetimi**'nden Apple ID'ni seçip **Güven**'e dokun.
+1. On the iPad: **Settings > Privacy & Security > Developer Mode**, turn it on (the iPad restarts).
+2. Connect the iPad to the Mac with a cable and tap "Trust This Computer".
+3. In Xcode select the **IPTVPlayer** project, then the **IPTVPlayer** target, and open **Signing & Capabilities**:
+   - **Team**: add your Apple ID via "Add an Account" and select it.
+   - **Bundle Identifier**: replace `com.example.iptvplayer` with something unique (e.g. `com.yourname.iptvplayer`).
+4. Choose your iPad in the device list at the top and press **Run ▶**. (Run on a real iPad, not the simulator: the VLC framework may not support the Apple Silicon simulator.)
+5. If the iPad says "Untrusted Developer" on first launch: **Settings > General > VPN & Device Management**, select your Apple ID and tap **Trust**.
 
-`xcodegen generate` komutunu tekrar çalıştırırsan Bundle Identifier ayarın sıfırlanır; kalıcı olması için `project.yml` içindeki `PRODUCT_BUNDLE_IDENTIFIER` satırını değiştir.
+Running `xcodegen generate` again resets the Bundle Identifier; to keep it, change the `PRODUCT_BUNDLE_IDENTIFIER` line in `project.yml`.
 
-## Android sürümünden farklar
+## Differences from the Android version
 
-- Küçük pencerede izleme (PiP) yok: VLC'nin kararlı sürümü PiP'i desteklemiyor. iPad'in Split View / Slide Over çoklu görevi uygulamanın kendisi için çalışır ama video arka planda durur.
-- Diğer her şey aynı: M3U ayrıştırma kuralları, ses/altyazı menüsü, cihazdan .srt/.vtt/.ass ekleme, geçmiş ve favoriler.
+- No picture-in-picture: the stable VLC release does not support it. Split View / Slide Over works for the app itself, but video stops in the background.
+- Everything else is the same: M3U parsing rules, audio/subtitle menu, adding `.srt/.vtt/.ass` files from the device, history and favorites.
 
-## İzleme geçmişi
+## Watch history
 
-- Filmler ve dizi bölümleri **Geçmiş** sekmesinde görünür; her kayıtta kaldığın yer ve ilerleme çubuğu vardır. Dokununca kaldığın yerden devam eder.
-- Bir kaydı **sola kaydırıp** silebilirsin; tümünü **Geçmiş** sekmesindeki çöp kutusuyla veya **Ayarlar > İzleme geçmişi > Geçmişi temizle** ile silersin.
-- Son 200 kayıt tutulur. Canlı yayınlar geçmişe girmez. Veriler yalnızca iPad'de saklanır.
+- Movies and episodes appear in the **History** tab with the resume position and a progress bar. Tap to continue where you left off.
+- **Swipe left** to delete a single entry; clear everything with the trash icon in the History tab or **Settings > History > Clear history**.
+- The last 200 entries are kept. Live streams are not recorded. Data is stored only on the iPad.
 
-## Dosya yapısı
+## File structure
 
 ```
 Sources/
-  IPTVPlayerApp.swift      Uygulama girişi
-  AppModel.swift           Liste yükleme, favoriler, geçmiş, dil ve ses/altyazı tercihleri
-  M3UParser.swift          M3U ayrıştırma ve film/dizi/canlı ayırma
-  PlaylistRepository.swift İndirme + önbellek
-  HomeView.swift           Sekmeler, kategori, arama, geçmiş
-  ShowDetailView.swift     Dizi sezon/bölüm ekranı
-  PlayerScreen.swift       VLC oynatıcı, ses/altyazı seçimi
-  SettingsView.swift       Ayarlar (dil, ses/altyazı, geçmişi temizle)
-  Strings.swift            Üç dilli metinler
-Support/Info.plist         http:// bağlantılarına izin
+  IPTVPlayerApp.swift      App entry, theme
+  AppModel.swift           Playlists, loading, favorites, history, language and audio/subtitle preferences
+  M3UParser.swift          M3U parsing and movie/series/live detection
+  PlaylistRepository.swift Download + cache (per playlist)
+  RootView.swift           Terms → guide → setup / loading / error / home
+  TermsView.swift          Terms of use
+  GuideView.swift          In-app guide
+  HomeView.swift           Tabs, categories, search, history
+  ShowDetailView.swift     Series season/episode screen
+  PlayerScreen.swift       VLC player, audio/subtitle selection
+  SettingsView.swift       Settings (language, theme, playlists, audio/subtitles, history)
+  Strings.swift            Translations (generated, 9 languages)
+Support/Info.plist         Allows http:// connections
 ```
 
-## Sağlayıcı yayını açmıyorsa
+## If your provider does not open streams
 
-`Sources/Support.swift` içindeki `Config.userAgent` değerini sağlayıcının istediği istemci kimliğiyle değiştir.
-
-
-> **Not:** iPad sürümü yazarı tarafından henüz gerçek cihazda test edilmedi.
+Change `Config.userAgent` in `Sources/Support.swift` to the client identifier your provider expects.

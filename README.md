@@ -1,8 +1,8 @@
 # VEUX IPTV Player
 
-A simple, ad-free **M3U/IPTV player** for **Android** (Jetpack Compose + Media3) and **iPad/iPhone** (SwiftUI + VLC).
+A simple, ad-free **M3U / IPTV player** for **Android** (Kotlin, Jetpack Compose, Media3) and **iPad / iPhone** (SwiftUI, VLC).
 
-**Project of Vuexhmy.** This project was built together with **Claude** (an AI assistant by Anthropic).
+**Project of Vuexhmy.** Built together with **Claude**, an AI assistant by Anthropic.
 
 > ⚠️ This app is only a **media player**. It ships with **no channels, no playlists and no content**.
 > Use it only with content you are legally allowed to watch. The author is not responsible for any illegal use.
@@ -10,20 +10,39 @@ A simple, ad-free **M3U/IPTV player** for **Android** (Jetpack Compose + Media3)
 ## Features
 
 - Paste your own M3U link: live TV, movies and series are sorted automatically
-- Audio language and subtitle selection (including adding `.srt` / `.vtt` / `.ass` files)
-- Watch history with resume position, favorites, search, categories
-- **Several named playlists**, quick switching
-- Light / dark / follow-system theme
-- Terms-of-use screen on first launch and a short in-app guide
-- 9 interface languages: Türkçe, English, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português
-  (translations were machine-generated and not reviewed by native speakers)
+- Audio language and subtitle selection (including adding `.srt` / `.vtt` / `.ass` files from the device)
+- Watch history with resume position, favorites, search and categories
+- **Several named playlists** with quick switching
+- Light, dark or follow-system theme
+- Terms-of-use screen on first launch (must be accepted) and a short in-app guide
+- Picture-in-picture on Android
+
+## Supported languages
+
+The interface is available in **9 languages**. It follows the device language by default and can be changed in **Settings > App language**.
+
+| Code | Language |
+|---|---|
+| `tr` | Türkçe (Turkish) |
+| `en` | English |
+| `de` | Deutsch (German) |
+| `es` | Español (Spanish) |
+| `fr` | Français (French) |
+| `it` | Italiano (Italian) |
+| `nl` | Nederlands (Dutch) |
+| `pl` | Polski (Polish) |
+| `pt` | Português (Portuguese) |
+
+If the device language is not in this list, English is used. Translations were machine-generated and have not been reviewed by native speakers; corrections are welcome.
+
+Preferred **audio** and **subtitle** languages can be chosen from a longer list (also Arabic, Russian, Kurdish, Azerbaijani).
 
 ## Folders
 
-| Folder | What |
+| Folder | Contents |
 |---|---|
-| [`android/`](android) | Android app (Kotlin, Jetpack Compose, Media3). Open in Android Studio. |
-| [`ipad/`](ipad) | iPad/iPhone app (SwiftUI, MobileVLCKit). Needs a Mac with Xcode, XcodeGen and CocoaPods. |
+| [`android/`](android) | Android app. Open in Android Studio. |
+| [`ipad/`](ipad) | iPad / iPhone app. Needs a Mac with Xcode, XcodeGen and CocoaPods. |
 
 ## Status
 
@@ -33,12 +52,4 @@ A simple, ad-free **M3U/IPTV player** for **Android** (Jetpack Compose + Media3)
 ## License
 
 Free for **personal, non-commercial** use and modification, as long as you **credit Vuexhmy**.
-**Any commercial use is not allowed.** See [LICENSE](LICENSE). This is a custom source-available license, not an OSI open source license.
-
----
-
-### Türkçe kısa not
-Bu proje Claude ile yapılmış bir projedir. Uygulama sadece bir oynatıcıdır, içerik sunmaz. Beni andığınız sürece kişisel kullanımınız için istediğiniz gibi değiştirebilirsiniz; ticari kullanım yasaktır. iPad (iOS) sürümü benim tarafımdan test edilmemiştir.
-
-### Kurze Info auf Deutsch
-Dieses Projekt wurde mit Claude gebaut. Die App ist nur ein Player und liefert keine Inhalte. Private Nutzung und Anpassung sind erlaubt, solange Vuexhmy genannt wird; kommerzielle Nutzung ist nicht erlaubt. Die iPad-Version (iOS) wurde vom Autor nicht getestet.
+**Any commercial use is not allowed.** See [LICENSE](LICENSE). This is a custom source-available license, not an OSI-approved open source license.
