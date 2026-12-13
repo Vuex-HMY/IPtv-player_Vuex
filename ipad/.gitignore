@@ -1,0 +1,6 @@
+*.xcodeproj
+*.xcworkspace
+Pods/
+xcuserdata/
+DerivedData/
+.DS_Store

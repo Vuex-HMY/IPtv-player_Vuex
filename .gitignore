@@ -1,0 +1,10 @@
+.gradle/
+build/
+.idea/
+local.properties
+*.iml
+Pods/
+*.xcodeproj
+*.xcworkspace
+xcuserdata/
+.DS_Store

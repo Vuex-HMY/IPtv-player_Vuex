@@ -1,0 +1,33 @@
+VEUX IPTV Player Personal Use License
+Copyright (c) 2026 Vuexhmy
+
+Permission is granted, free of charge, to any person obtaining a copy of this
+software and its source code ("the Software") to use, copy and modify the
+Software for PERSONAL, NON-COMMERCIAL purposes only, under these conditions:
+
+1. Credit. You must keep this license and the copyright notice, and you must
+   credit the original author ("Vuexhmy") in any copy or modified version you
+   keep or share (for example in the README or an About screen).
+
+2. No commercial use. Any commercial use is NOT permitted. This includes, but
+   is not limited to: selling the Software or a modified version, publishing
+   it in an app store for a price or with ads or in-app purchases, offering it
+   as a paid service, or using it as part of a commercial product or business.
+   Written permission from the author is required for any such use.
+
+3. Legal use only. The Software is a media player. It contains no content and
+   provides no playlists or streams. You may use it only with content you have
+   the legal right to access. You are solely responsible for what you do with it.
+
+4. No warranty, no liability. The Software is provided "AS IS", without
+   warranty of any kind. The author is not liable for any claim, damages or
+   other liability arising from the Software or its use, including any use that
+   is illegal.
+
+5. Third-party components (for example AndroidX, Jetpack Compose, Media3,
+   Coil, VLC/MobileVLCKit) are covered by their own licenses. Note that
+   MobileVLCKit is licensed under the LGPL; check its terms before
+   distributing any build of the iPad app.
+
+This is a custom source-available license, not an OSI-approved open source
+license. It is not legal advice.
